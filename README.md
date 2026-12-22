@@ -25,6 +25,8 @@ High-performance local inference on the hardware you already own.</p>
 
 <p align="center"><sub><b>English</b> · <a href="docs/lang/README.zh-CN.md">简体中文</a> · <a href="docs/lang/README.ja.md">日本語</a> · <a href="docs/lang/README.de.md">Deutsch</a> · <a href="docs/lang/README.fr.md">Français</a> · <a href="docs/lang/README.es.md">Español</a> · <a href="docs/lang/README.pt-BR.md">Português</a> · <a href="docs/lang/README.pl.md">Polski</a></sub></p>
 
+> **RTX 3070 fork.** This is a fork of [Betelgeuse-AI/Betelgeuse](https://github.com/Betelgeuse-AI/Betelgeuse) with a Windows source build for the GeForce RTX 3070 (CUDA SM86, 8 GiB). It is not yet tested on that card and is not validated by upstream; see [docs/rtx3070.md](docs/rtx3070.md). Everything below is the upstream README.
+
 Betelgeuse is a C++ inference engine based on llama.cpp, tuned to squeeze real throughput and very long context out of consumer GPUs. It runs Qwen4 GGUF models with host-backed NVFP4 KV cache (BasinKV) at up to 512K context on a 12 GB card, Muse Glimmer 1.5 30B INT4 with packed MT12 weights and DFlash-2 / SoloSpec decoding at up to 1,056,768 positions of context capacity, and Inkling 2 Mini natively from its original safetensors checkpoint — no conversion, no extra quantisation of target weights.
 
 ## Models

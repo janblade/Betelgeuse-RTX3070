@@ -153,3 +153,7 @@ a.out.*
 
 AGENTS.local.md
 .pi/SYSTEM.md
+
+# RTX 3070 fork: local CUDA toolkit and staged output
+/.cuda/
+/dist-rtx3070/

@@ -90,6 +90,34 @@
     { "name": "x64-windows-sycl-release-f16", "inherits": [ "sycl-base", "release", "sycl_f16" ] },
 
     { "name": "x64-windows-vulkan-debug", "inherits": [ "base", "vulkan", "debug" ] },
-    { "name": "x64-windows-vulkan-release", "inherits": [ "base", "vulkan", "release" ] }
+    { "name": "x64-windows-vulkan-release", "inherits": [ "base", "vulkan", "release" ] },
+
+    {
+        "name": "x64-windows-cuda-rtx3070",
+        "displayName": "Windows x64, CUDA SM86, for the RTX 3070 (8 GiB)",
+        "inherits": [ "base", "release" ],
+        "cacheVariables": {
+            "LLAMA_BUILD_IS_DEV": "OFF",
+            "GGML_NATIVE": "OFF",
+            "GGML_AVX": "ON",
+            "GGML_AVX2": "ON",
+            "GGML_FMA": "ON",
+            "GGML_F16C": "ON",
+            "GGML_BMI2": "ON",
+            "GGML_CUDA": "ON",
+            "GGML_CUDA_FA": "ON",
+            "GGML_CUDA_GRAPHS": "ON",
+            "GGML_CUDA_ARCHITECTURES": "86",
+            "CMAKE_CUDA_ARCHITECTURES": "86",
+            "LLAMA_BUILD_INKLING2_ENGINE": "OFF",
+            "LLAMA_BUILD_SERVER": "ON",
+            "LLAMA_BUILD_TESTS": "ON",
+            "LLAMA_BUILD_EXAMPLES": "OFF",
+            "LLAMA_BUILD_UI": "OFF",
+            "LLAMA_USE_PREBUILT_UI": "OFF",
+            "LLAMA_BUILD_BORINGSSL": "ON",
+            "CMAKE_MSVC_DEBUG_INFORMATION_FORMAT": "Embedded"
+        }
+    }
   ]
 }

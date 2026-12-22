@@ -455,6 +455,9 @@ def choose_context(hw: dict, requested: int) -> int:
         return 65536
     if vram >= 16000:
         return 32768
+    if vram and vram < 10000:
+        warn("GPU memory is below 10 GiB; using an 8192-token context (not release-validated)")
+        return 8192
     return 16896
 
 
@@ -851,7 +854,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
     if gpu:
         report("compute capability", gpu["compute_cap"] == "8.6", gpu["compute_cap"], "Prebuilt binaries are SM86; build from source for other GPUs")
         report("driver", gpu["driver"] >= "580", gpu["driver"], "CUDA 13.3 needs driver 580 or newer")
-        report("VRAM", gpu["vram_mib"] >= 10000, f"{gpu['vram_mib']} MiB", "At least 12 GB is validated")
+        report("VRAM", gpu["vram_mib"] >= 7500, f"{gpu['vram_mib']} MiB", "At least 8 GB is needed; only 12 GB is release-validated")
     report("system RAM", hw["ram_gib"] >= 12, f"{hw['ram_gib']:.1f} GiB", "16 GB is validated")
     report("CPU AVX2", hw["cpu"]["avx2"], str(hw["cpu"]["avx2"]), "AVX2 is required for the packed kernels")
     enabled, reason = oracle_state(hw, config)

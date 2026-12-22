@@ -207,6 +207,7 @@ class ConfigTest(unittest.TestCase):
         self.assertEqual(module.choose_threads(hw, 0), 5)
         self.assertEqual(module.choose_context({**hw, "gpu": {"vram_mib": 24576}}, 0), 65536)
         self.assertEqual(module.choose_context({**hw, "ram_gib": 8}, 0), 8192)
+        self.assertEqual(module.choose_context({**hw, "gpu": {"vram_mib": 8192}}, 0), 8192)
 
 
 class HardwareProbeTest(unittest.TestCase):
